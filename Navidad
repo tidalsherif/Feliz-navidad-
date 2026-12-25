@@ -1,0 +1,313 @@
+<body>
+  <div class="bokeh b1"></div>
+  <div class="bokeh b2"></div>
+  <canvas id="fx-canvas"></canvas>
+  <div id="flash-screen"></div>
+
+  <main id="stage">
+    <div class="gift-scene" onclick="tapGift()">
+      <div class="gift-floor-shadow"></div>
+      <div class="gift-wrapper" id="gift-wrapper">
+        <div class="gift-bow">
+          <div class="bow-loop left"></div>
+          <div class="bow-loop right"></div>
+          <div class="bow-knot"></div>
+        </div>
+        <div class="gift-lid"></div>
+        <div class="gift-box"></div>
+      </div>
+    </div>
+
+    <div class="clue-area">
+      <p class="clue-text" id="clue-text">El lugar donde nuestros caminos se cruzaron por primera vez...</p>
+      <div class="input-row" id="input-row">
+        <input type="text" id="secret-input" class="secret-input" placeholder="Escribe la clave..." autocomplete="off" onkeyup="if(event.key==='Enter'||event.keyCode===13) tryUnlock()" />
+        <button type="button" class="wax-btn" onclick="tryUnlock()">✦</button>
+      </div>
+      <p class="feedback-msg" id="feedback-msg"></p>
+    </div>
+  </main>
+
+  <div class="note-overlay" id="note-overlay">
+    <div class="note-paper">
+      <div class="note-ornament">❄ ✦ ❄</div>
+      <p class="note-message-text" id="note-text"></p>
+      <button type="button" class="continue-btn" onclick="nextGift()">Continuar</button>
+    </div>
+  </div>
+
+  <section id="letter-view">
+    <article class="letter-sheet">
+      <header class="letter-header">
+        <p class="letter-date">24 de Diciembre</p>
+        <h1 class="letter-title">Feliz Navidad ✨</h1>
+      </header>
+
+      <div class="polaroid-frame">
+        <div class="polaroid-tape"></div>
+        <div style="width:100%; height:230px; background:linear-gradient(180deg, #13223f 0%, #243b66 100%); display:flex; align-items:center; justify-content:center; border-radius:2px; overflow:hidden;">
+          <svg viewBox="0 0 240 210" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="35" cy="30" r="2" fill="#ffeaa7" opacity="0.9"/>
+            <circle cx="195" cy="28" r="2.2" fill="#ffeaa7" opacity="0.9"/>
+            <circle cx="120" cy="22" r="1.8" fill="#ffffff" opacity="0.7"/>
+            <circle cx="65" cy="52" r="1.5" fill="#ffffff" opacity="0.6"/>
+            <circle cx="170" cy="55" r="1.5" fill="#ffffff" opacity="0.6"/>
+            <path d="M120 68 C120 62, 111 58, 107 64 C103 70, 112 77, 120 84 C128 77, 137 70, 133 64 C129 58, 120 62, 120 68 Z" fill="#ff6b81"/>
+            <ellipse cx="120" cy="196" rx="115" ry="20" fill="#f7f9fc"/>
+            <g stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <path d="M74 96 Q67 115 71 130" stroke="#ffeaa7" stroke-width="3"/>
+              <path d="M98 96 Q105 115 101 130" stroke="#ffeaa7" stroke-width="3"/>
+              <circle cx="86" cy="96" r="13" fill="#182a4c"/>
+              <circle cx="82" cy="94" r="1.3" fill="#ffffff" stroke="none"/>
+              <circle cx="90" cy="94" r="1.3" fill="#ffffff" stroke="none"/>
+              <path d="M82 100 Q86 104 90 100" stroke-width="2.2"/>
+              <path d="M74 87 L86 68 L98 87 Z" fill="#d63031" stroke="#d63031" stroke-width="1.5"/>
+              <circle cx="86" cy="67" r="3.5" fill="#ffffff" stroke="none"/>
+              <line x1="73" y1="87" x2="99" y2="87" stroke="#ffffff" stroke-width="4"/>
+              <line x1="86" y1="109" x2="86" y2="148"/>
+              <line x1="86" y1="122" x2="68" y2="134"/>
+              <line x1="86" y1="122" x2="114" y2="128"/>
+              <line x1="86" y1="148" x2="74" y2="182"/>
+              <line x1="86" y1="148" x2="98" y2="182"/>
+            </g>
+            <g stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <circle cx="154" cy="92" r="13.5" fill="#182a4c"/>
+              <circle cx="150" cy="90" r="1.3" fill="#ffffff" stroke="none"/>
+              <circle cx="158" cy="90" r="1.3" fill="#ffffff" stroke="none"/>
+              <path d="M150 96 Q154 100 158 96" stroke-width="2.2"/>
+              <path d="M145 107 L163 107" stroke="#ff6b6b" stroke-width="5"/>
+              <path d="M158 107 L162 124" stroke="#ff6b6b" stroke-width="4.2"/>
+              <line x1="154" y1="106" x2="154" y2="148"/>
+              <line x1="154" y1="122" x2="126" y2="128"/>
+              <line x1="154" y1="122" x2="173" y2="135"/>
+              <line x1="154" y1="148" x2="142" y2="182"/>
+              <line x1="154" y1="148" x2="166" y2="182"/>
+            </g>
+            <circle cx="120" cy="128" r="3.5" fill="#ffeaa7"/>
+          </svg>
+        </div>
+        <p class="polaroid-caption">Tú y yo, siempre ✨</p>
+      </div>
+
+      <div class="letter-body">
+        <p>Quise preparar algo diferente para esta noche, porque una amistad como la tuya merece mucho más que un simple mensaje rápido.</p>
+        <p>Cuando miro atrás y recuerdo todo lo que hemos vivido desde aquellos días en el colegio, me doy cuenta de la suerte que tengo de contar contigo. Gracias por cada risa hasta que nos duele el estómago, por nuestras charlas eternas, por escuchar sin juzgar y por estar ahí tanto en los momentos más alegres como en los días difíciles.</p>
+        <p>Admiro muchísimo la persona que eres, tu forma de ver la vida y esa energía bonita que contagias a quienes te rodean. Ojalá este nuevo año que está por empezar te acerque a cada meta y a cada sueño que tienes en mente, incluso si alguno de ellos te lleva hasta el otro lado del mundo.</p>
+        <p>Que esta Navidad te regale mucha paz, salud, motivos para sonreír todos los días y la certeza de que siempre vas a tener a alguien que te quiere, te valora y celebra tus logros como propios.</p>
+        <p class="letter-sign">Atentamente tu amigo que te quiere Emmanuel ❤️‍🩹</p>
+      </div>
+
+      <div class="letter-controls">
+        <button type="button" class="ctrl-btn" id="music-btn" onclick="toggleMusic()">🔊 Pausar música</button>
+        <button type="button" class="ctrl-btn" onclick="restartAll()">↺ Volver a ver</button>
+      </div>
+    </article>
+  </section>
+
+  <script>
+    var GIFTS = [
+      {
+        box: "linear-gradient(145deg, #1b5e3a, #0f3b23)",
+        lid: "linear-gradient(145deg, #227046, #124429)",
+        ribbon: "linear-gradient(90deg, #b88c1e, #ffe58f, #b88c1e)",
+        clue: "El lugar donde nuestros caminos se cruzaron por primera vez...",
+        keys: ["colegio", "el colegio"],
+        note: "Quién diría que desde aquellos días en el colegio íbamos a compartir tantos momentos increíbles."
+      },
+      {
+        box: "linear-gradient(145deg, #ede6d6, #cfc3ab)",
+        lid: "linear-gradient(145deg, #f7f2e7, #d9ceb8)",
+        ribbon: "linear-gradient(90deg, #8e1c24, #d64550, #8e1c24)",
+        clue: "Ese país al otro lado del mundo al que tanto sueñas con ir...",
+        keys: ["australia"],
+        note: "Porque sé cuánto te encanta Australia, y espero que algún día cumplas ese sueño."
+      },
+      {
+        box: "linear-gradient(145deg, #1c3b70, #0f2244)",
+        lid: "linear-gradient(145deg, #244a8a, #142b54)",
+        ribbon: "linear-gradient(90deg, #9aa4b2, #f1f5f9, #9aa4b2)",
+        clue: "Mi superhéroe favorito, el que lanza telarañas y trepa muros...",
+        keys: ["spiderman", "spider-man", "spider man", "hombre arana", "el hombre arana"],
+        note: "¡Exacto! Un gran poder conlleva una gran amistad… y ya casi llegas al final."
+      },
+      {
+        box: "linear-gradient(145deg, #5c192b, #380d19)",
+        lid: "linear-gradient(145deg, #702035, #471120)",
+        ribbon: "linear-gradient(90deg, #c5a059, #fae6b1, #c5a059)",
+        clue: "El mejor mes de todo el año (y tú sabes muy bien por qué)...",
+        keys: ["septiembre"],
+        note: "Septiembre siempre tendrá un lugar especial. Prepárate, porque lo que sigue es el último regalo..."
+      },
+      {
+        box: "linear-gradient(145deg, #9e1b24, #610d13)",
+        lid: "linear-gradient(145deg, #b8222c, #751118)",
+        ribbon: "linear-gradient(90deg, #b88c1e, #ffe58f, #b88c1e)",
+        clue: "Tócalo varias veces para abrir tu sorpresa...",
+        isFinal: true
+      }
+    ];
+
+    var step = 0, locked = false, finalTaps = 0, audioCtx = null, musicPlaying = false, musicTimer = null, sparks = [];
+
+    function cleanText(s) {
+      return s.toLowerCase().trim().replace(/[áàä]/g, "a").replace(/[éèë]/g, "e").replace(/[íìï]/g, "i").replace(/[óòö]/g, "o").replace(/[úùü]/g, "u").replace(/ñ/g, "n");
+    }
+
+    function burst(x, y, n) {
+      for (var i = 0; i < n; i++) {
+        var a = Math.random() * 6.28, sp = 1.5 + Math.random() * 4;
+        sparks.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 1.5, life: 1, r: 2 + Math.random() * 3 });
+      }
+    }
+
+    function renderGift(idx) {
+      var g = GIFTS[idx];
+      locked = false;
+      finalTaps = 0;
+      var w = document.getElementById("gift-wrapper");
+      w.className = "gift-wrapper";
+      void w.offsetWidth;
+      w.style.setProperty("--box-bg", g.box);
+      w.style.setProperty("--lid-bg", g.lid);
+      w.style.setProperty("--ribbon-bg", g.ribbon);
+      document.getElementById("clue-text").textContent = g.clue;
+      document.getElementById("feedback-msg").textContent = "";
+      document.getElementById("secret-input").value = "";
+      document.getElementById("input-row").style.display = g.isFinal ? "none" : "flex";
+    }
+
+    function tryUnlock() {
+      if (locked) return;
+      var g = GIFTS[step];
+      if (!g || g.isFinal) return;
+      var inp = document.getElementById("secret-input");
+      var val = cleanText(inp.value);
+      if (!val) return;
+
+      if (g.keys.indexOf(val) !== -1) {
+        locked = true;
+        inp.blur();
+        document.getElementById("feedback-msg").textContent = "";
+        var w = document.getElementById("gift-wrapper");
+        var rc = w.getBoundingClientRect();
+        burst(rc.left + rc.width / 2, rc.top + rc.height / 2, 36);
+        w.classList.add("open-anim");
+        setTimeout(function() {
+          document.getElementById("note-text").textContent = g.note;
+          document.getElementById("note-overlay").classList.add("active");
+        }, 700);
+      } else {
+        document.getElementById("feedback-msg").textContent = "Esa no es la clave, inténtalo de nuevo...";
+        var row = document.getElementById("input-row");
+        row.classList.remove("shake");
+        void row.offsetWidth;
+        row.classList.add("shake");
+      }
+    }
+
+    function nextGift() {
+      document.getElementById("note-overlay").classList.remove("active");
+      step++;
+      if (step < GIFTS.length) renderGift(step);
+    }
+
+    function tapGift() {
+      var g = GIFTS[step];
+      if (!g || !g.isFinal || locked) return;
+      finalTaps++;
+      var w = document.getElementById("gift-wrapper");
+      var rc = w.getBoundingClientRect();
+      burst(rc.left + rc.width / 2, rc.top + rc.height / 2, 14);
+      if (finalTaps < 6) {
+        w.classList.remove("pulse-tap");
+        void w.offsetWidth;
+        w.classList.add("pulse-tap");
+        setTimeout(function() { w.classList.remove("pulse-tap"); }, 160);
+      } else {
+        locked = true;
+        burst(rc.left + rc.width / 2, rc.top + rc.height / 2, 65);
+        w.classList.add("spin-climax");
+        setTimeout(function() { document.getElementById("flash-screen").style.opacity = "1"; }, 1050);
+        setTimeout(function() {
+          document.getElementById("letter-view").classList.add("active");
+          startMusic();
+          document.getElementById("flash-screen").style.opacity = "0";
+        }, 1650);
+      }
+    }
+
+    function startMusic() {
+      if (musicPlaying) return;
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        var notes = [[392,0.6],[440,0.2],[392,0.4],[329.6,0.9],[392,0.6],[440,0.2],[392,0.4],[329.6,0.9],[587.3,0.6],[587.3,0.4],[493.9,0.9],[523.3,0.6],[523.3,0.4],[392,0.9]];
+        var i = 0;
+        musicPlaying = true;
+        document.getElementById("music-btn").textContent = "🔊 Pausar música";
+        function playNext() {
+          if (!musicPlaying) return;
+          var n = notes[i % notes.length];
+          var osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+          osc.type = "sine"; osc.frequency.value = n[0];
+          gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + n[1]);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(); osc.stop(audioCtx.currentTime + n[1] + 0.05);
+          i++;
+          musicTimer = setTimeout(playNext, n[1] * 1000 + 80);
+        }
+        playNext();
+      } catch (e) {}
+    }
+
+    function toggleMusic() {
+      if (musicPlaying) {
+        musicPlaying = false;
+        clearTimeout(musicTimer);
+        document.getElementById("music-btn").textContent = "🔈 Activar música";
+      } else {
+        startMusic();
+      }
+    }
+
+    function restartAll() {
+      musicPlaying = false;
+      clearTimeout(musicTimer);
+      document.getElementById("letter-view").classList.remove("active");
+      step = 0;
+      renderGift(0);
+    }
+
+    var canvas = document.getElementById("fx-canvas"), ctx = canvas.getContext("2d");
+    var W = canvas.width = window.innerWidth, H = canvas.height = window.innerHeight;
+    window.onresize = function() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; };
+    var flakes = [];
+    for (var k = 0; k < 50; k++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.5, vy: 0.4 + Math.random(), vx: -0.3 + Math.random() * 0.6, h: Math.random() < 0.16 });
+
+    function anim() {
+      ctx.clearRect(0, 0, W, H);
+      for (var j = 0; j < flakes.length; j++) {
+        var f = flakes[j];
+        f.x += f.vx; f.y += f.vy;
+        if (f.y > H + 10) { f.y = -10; f.x = Math.random() * W; }
+        if (f.x > W + 10) f.x = -10;
+        if (f.x < -10) f.x = W + 10;
+        if (f.h) { ctx.fillStyle = "rgba(255,160,175,0.35)"; ctx.font = Math.round(f.r * 5) + "px serif"; ctx.fillText("♥", f.x, f.y); }
+        else { ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.28); ctx.fillStyle = "rgba(255,255,255,0.55)"; ctx.fill(); }
+      }
+      for (var i = sparks.length - 1; i >= 0; i--) {
+        var s = sparks[i];
+        s.x += s.vx; s.y += s.vy; s.vy += 0.08; s.life -= 0.025;
+        if (s.life <= 0) { sparks.splice(i, 1); continue; }
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r * s.life, 0, 6.28); ctx.fillStyle = "rgba(255,226,130," + s.life + ")"; ctx.fill();
+      }
+      requestAnimationFrame(anim);
+    }
+    renderGift(0);
+    anim();
+  </script>
+</body>
+</html>
